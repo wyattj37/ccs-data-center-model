@@ -32,8 +32,9 @@ LAST_SOLUTION = None
 _START_VARS = ('s', 'r', 'y')
 
 
-def build_network(method='delaunay', required_arcs=None, sequential=False, save_network=None):
-    """Build once for a sweep, optionally saving the network to a pickle file."""
+def build_network(method='delaunay', required_arcs=None, sequential=False,
+                  save_network=None, generate_image=False, image_path=None):
+    """Build once for a sweep, optionally saving the network and its image."""
     if method not in ('single_match', 'delaunay'):
         raise ValueError(f'Unknown network method: {method}')
     sources = read_datacenter_data(mw_threshold=mw_threshold, bbox=BBOX)
@@ -55,6 +56,8 @@ def build_network(method='delaunay', required_arcs=None, sequential=False, save_
             post_prune_sinks_per_source=5 if sequential else post_prune_sinks_per_source,
             required_arcs=required_arcs)
     network = (sources, sinks, saus, junctions, arcs, extent)
+    if generate_image:
+        candidate_network.plot_candidate_network(network, image_path)
     if save_network:
         with open(save_network, 'wb') as stream:
             pickle.dump(network, stream)

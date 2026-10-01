@@ -30,7 +30,7 @@ VALUES = list(range(0, 210, 5))
 # The swept credit applies to every period; fixed per-period credits below
 # remain available for capture sweeps when tax_credit_on=True.
 WARM_START = True               # Sequential: reuse each first-stage incumbent
-MAKE_IMAGES = True             # Main solution map, one per period
+MAKE_IMAGES = True             # Candidate networks and one solution map per period
 OUTPUT_ROOT = 'outputs'         # Relative to this file; absolute paths also work
 RUN_NAME = 'test_run'         # None creates a timestamped directory
 
@@ -230,12 +230,20 @@ def run_sweep(values, root):
             network = pickle.load(stream)
         solve_stage('precomputed', network)
     elif NETWORK_METHOD == 'single_match':
-        solve_stage('single_match', model.build_network('single_match', save_network=SAVE_NETWORK))
+        network = model.build_network('single_match', save_network=SAVE_NETWORK,
+            generate_image=MAKE_IMAGES, image_path=root.parent / f'{root.name}_single_match.png')
+        solve_stage('single_match', network)
     elif NETWORK_METHOD == 'delaunay':
-        solve_stage('delaunay', model.build_network('delaunay', save_network=SAVE_NETWORK))
+        network = model.build_network('delaunay', save_network=SAVE_NETWORK,
+            generate_image=MAKE_IMAGES, image_path=root.parent / f'{root.name}_delaunay.png')
+        solve_stage('delaunay', network)
     else:
-        solve_stage('single_match', model.build_network('single_match'))
-        network = model.build_network('delaunay', required_arcs=sorted(union), sequential=True, save_network=SAVE_NETWORK)
+        direct = model.build_network('single_match', generate_image=MAKE_IMAGES,
+            image_path=root.parent / f'{root.name}_single_match.png')
+        solve_stage('single_match', direct)
+        network = model.build_network('delaunay', required_arcs=sorted(union),
+            sequential=True, save_network=SAVE_NETWORK, generate_image=MAKE_IMAGES,
+            image_path=root.parent / f'{root.name}_combined.png')
         spec = dict(union_arcs=sorted(union), pre_prune_sinks_per_source=0,
                     delaunay_exclude=list(candidate_network.delaunay_exclude),
                     delaunay_exclude_sinks=candidate_network.delaunay_exclude_sinks,

@@ -81,7 +81,8 @@ shapefiles. Once again, these are not generalized in this repo–they are specif
 transform, shape, and cell size are defined in `config.py`.
 
 Each solve writes `sources.csv`, `sinks.csv`, `pipelines.csv`, and
-`results_report.pdf`. `MAKE_IMAGES=True` adds one solution map per period.
+`results_report.pdf`. `MAKE_IMAGES=True` adds one solution map per period directly under .
+Each candidate network also gets an image output into `OUTPUT_ROOT` named according to the network type.
 `sweep_summary.csv` is updated after each solve. Sequential mode also saves
 `network_arcs.json` and separates single-match and final network results.
 

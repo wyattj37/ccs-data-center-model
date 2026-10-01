@@ -8,6 +8,7 @@ import time
 from shapely.geometry import MultiPoint, Point
 from shapely.ops import voronoi_diagram
 from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
 
 # Define these for get_path calls
 BUFFER = 250
@@ -572,3 +573,34 @@ def network_extent(arcs):
     low = np.maximum(low - pad, 0).astype(int)
     high = np.minimum(high + pad, ARR_SHAPE).astype(int)
     return (*low, *high)
+
+
+def plot_candidate_network(network, out_path):
+    """Save the full candidate network with all arcs."""
+
+    sources, sinks, saus, junctions, arcs, extent = network
+    r1, c1, _, _ = extent
+    fig, ax = plt.subplots(figsize=(8, 8))
+    plot_cost_map(ax, extent)
+    draw_saus(ax, saus, r1, c1)
+
+    offset = np.array([r1, c1])
+    for arc in arcs:
+        path = arc.path - offset
+        ax.plot(path[:, 1], path[:, 0], color='black', linewidth=0.75,
+                linestyle='--', zorder=1)
+
+    for nodes, color, size in ((sources, 'orangered', 24),
+                               (sinks, 'dodgerblue', 24),
+                               (junctions, 'gray', 12)):
+        points = [(node.arr_idx[1] - c1, node.arr_idx[0] - r1)
+                  for node in nodes if node.arr_idx is not None]
+        if points:
+            x, y = zip(*points)
+            ax.scatter(x, y, s=size, color=color, edgecolors='black',
+                       linewidths=0.3, zorder=2)
+
+    ax.axis('off')
+    fig.savefig(out_path, dpi=150, bbox_inches='tight')
+    plt.close(fig)
+    print(f'Candidate network saved → {out_path}')
