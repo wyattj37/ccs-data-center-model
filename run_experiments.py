@@ -32,7 +32,7 @@ VALUES = list(range(0, 210, 5))
 WARM_START = True               # Sequential: reuse each first-stage incumbent
 MAKE_IMAGES = True             # Main solution map, one per period
 OUTPUT_ROOT = 'outputs'         # Relative to this file; absolute paths also work
-RUN_NAME = 'ccs_data_center_run_main'  # None creates a timestamped directory
+RUN_NAME = 'test_run'         # None creates a timestamped directory
 
 # Capture costs, power assumptions, storage costs, and gas-engine scenarios.
 SOURCE_SETTINGS = {
@@ -55,17 +55,17 @@ SOURCE_SETTINGS = {
 
 # Period keys are 1..num_time_periods. rho and rho_by_sau are Mt/year/well.
 MODEL_SETTINGS = {
-    'num_time_periods': 3,
-    'years_per_time': {1: 10, 2: 10, 3: 10},
-    'C_tax_g': {1: 85, 2: 85, 3: 85},
-    'C_tax_u': {1: 85, 2: 85, 3: 85},
-    'retrofit': 1.18,
+    'num_time_periods': 1,
+    'years_per_time': {1: 30},
+    'C_tax_g': {1: 85},
+    'C_tax_u': {1: 85},
+    'retrofit': 1,
     'retrofit_after_period': 1,  # Premium only for new capture built after period 1
     'delta': 0.06,
     'tax_credit_on': False,
     'min_cap_perc': 0,
     'min_cap_mtpa': 0,
-    'lifetime_req': True,  # Year-weighted lifetime target; False: floor each period
+    'lifetime_req': False,  # Year-weighted lifetime target; False: floor each period
     'sau_capacity_pctl': 'p50',
     'dedicated_sinks': False,
     'cutset_cuts': False,
