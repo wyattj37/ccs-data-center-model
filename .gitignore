@@ -1,0 +1,10 @@
+# Existing cost grid is supplied separately on each machine.
+Files/cost_arr_ds5.npy
+.vscode/
+__pycache__/
+*.tmp
+.DS_Store
+.cache/
+outputs/
+.venv/
+*.log

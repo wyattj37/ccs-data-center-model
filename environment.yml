@@ -1,0 +1,20 @@
+name: ccs-data-center
+channels:
+  - conda-forge
+  - gurobi
+dependencies:
+  - python=3.11
+  - affine
+  - geopandas
+  - numpy
+  - pandas
+  - rasterio
+  - pyproj
+  - shapely>=2
+  - scipy
+  - scikit-image
+  - scikit-learn
+  - matplotlib
+  - pyomo
+  - gurobi
+  - reportlab

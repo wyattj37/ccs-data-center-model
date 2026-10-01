@@ -1,0 +1,519 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<metadata>
+  <idinfo>
+    <citation>
+      <citeinfo>
+        <origin>Brennan, S.T.</origin>
+        <origin>Doolan, C.A.</origin>
+        <origin>Drake, R.M.</origin>
+        <origin>Merrill, M.D.</origin>
+        <origin>Roberts-Ashby, T.L.</origin>
+        <origin>Warwick, P.D.</origin>
+        <origin>Freeman, P.A.</origin>
+        <origin>Gosai, M.A.</origin>
+        <origin>Cahan, S.M.</origin>
+        <origin>DeVera, C.A.</origin>
+        <origin>Lohr, C.D.</origin>
+        <origin>Fierro, E.</origin>
+        <origin>Tagle, N.B.</origin>
+        <pubdate>2024</pubdate>
+        <title>SAU_C5058xxxx.shp (Anadarko and Southern Oklahoma Basins (C5058) Storage Assessment Units for CO2 Sequestration)</title>
+        <geoform>vector digital data</geoform>
+        <serinfo>
+          <sername>USGS Open-File Report</sername>
+          <issue>Open-File Report 2012-1024</issue>
+        </serinfo>
+        <pubinfo>
+          <pubplace>Reston, Virginia</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Carbon Dioxide Storage Resources-Anadarko and Southern Oklahoma Basins: Chapter R, Spatial Data</othercit>
+        <onlink>https://doi.org/10.5066/P14E9HDA</onlink>
+        <lworkcit>
+          <citeinfo>
+            <origin>Warwick, P.D. (editor)</origin>
+            <origin>Corum, M.D. (editor)</origin>
+            <pubdate>20120330</pubdate>
+            <title>Geologic framework for the national assessment of carbon dioxide storage resources</title>
+            <geoform>publication</geoform>
+            <serinfo>
+              <sername>USGS Open-File Report</sername>
+              <issue>Open-File Report-2012-1024</issue>
+            </serinfo>
+            <pubinfo>
+              <pubplace>Reston, Virginia</pubplace>
+              <publish>U.S. Geological Survey</publish>
+            </pubinfo>
+            <othercit>Warwick, P.D., and Corum, M.D., eds., 2012, Geologic framework for the national assessment of carbon dioxide storage resources: U.S. Geological Survey Open-File Report 2012–1024, available at https://dx.doi.org/10.3133/ofr20121024.</othercit>
+            <onlink>https://dx.doi.org/10.3133/ofr20121024</onlink>
+          </citeinfo>
+        </lworkcit>
+      </citeinfo>
+    </citation>
+    <descript>
+      <abstract>This zipped file contains shapefiles with the locations of the Anadarko and Southern Oklahoma Basin storage assessment units (SAUs). The SAU is the fundamental unit used in the National Assessment of Geologic Carbon Dioxide Storage Resources project for the assessment of geologic CO2 storage resources. The SAU is shown here as a geographic boundary interpreted, defined, and mapped by the geologist responsible for the assessment interval. Individual SAUs are defined on the basis of common geologic and hydrologic characteristics. The resource that is assessed is the mass of CO2 that can be stored in the technically accessible pore volume of a storage formation. The technically accessible storage resource is one that may be available using present-day geological and engineering knowledge and technology for CO2 injection into geologic formations and therefore is not a total in-place resource estimate. The SAU boundary is defined geologically as the limits of the geologic elements that define the SAU, such as limits of reservoir rock, geologic structures, depth, and seal lithologies. The only exceptions to this are SAUs that border the international, or Federal-State water boundary. In these cases, the international or Federal-State water boundary forms part of the SAU boundary.</abstract>
+      <purpose>The purpose of these files is to define and illustrate the geographic extent and geologic boundaries of the storage assessment units within the sedimentary basin, as required for the National Assessment of Geologic Carbon Dioxide Storage Resources project. In 2007, the Energy Independence and Security Act (Public Law 110-140; URL https://www.federalregister.gov/articles/2010/07/08/2010-16236/energy-independence-and-security-act-pub-l-110-140) authorized the USGS to conduct a national assessment of geologic storage resources for CO2. The storage assessment units were used as the fundamental units for the assessment of CO2 geologic storage resources.</purpose>
+      <supplinf>The zip files provided in this data release product contain data available in ESRI shapefile format. The user must have software capable of uncompressing the WinZip file and displaying the shapefile. In lieu of ArcGIS, the user may utilize another GIS application package capable of importing the data. You are currently viewing 1 of 2 secondary metadata files for the Anadarko and Southern Oklahoma Basins data release. Please review the included primary metadata file for additional information about this data release product.</supplinf>
+    </descript>
+    <timeperd>
+      <timeinfo>
+        <sngdate>
+          <caldate>2024</caldate>
+        </sngdate>
+      </timeinfo>
+      <current>publication date</current>
+    </timeperd>
+    <status>
+      <progress>Complete</progress>
+      <update>As needed</update>
+    </status>
+    <spdom>
+      <bounding>
+        <westbc>-104.1000</westbc>
+        <eastbc>-96.2000</eastbc>
+        <northbc>39.6000</northbc>
+        <southbc>33.8000</southbc>
+      </bounding>
+    </spdom>
+    <keywords>
+      <theme>
+        <themekt>ISO 19115 Topic Category</themekt>
+        <themekey>boundaries</themekey>
+      </theme>
+      <theme>
+        <themekt>Energy Resources Keyword Thesaurus</themekt>
+        <themekey>National Assessment of Geologic Carbon Dioxide Storage Resources</themekey>
+        <themekey>U.S. Geological Survey World Energy Region 5</themekey>
+        <themekey>CO2 Storage Resources</themekey>
+        <themekey>Carbon Dioxide</themekey>
+        <themekey>Resource Assessment</themekey>
+        <themekey>Earth Science</themekey>
+        <themekey>Natural Resources</themekey>
+        <themekey>U.S. Geological Survey</themekey>
+        <themekey>USGS</themekey>
+        <themekey>Storage Assessment Unit</themekey>
+      </theme>
+      <place>
+        <placekt>USGS thesaurus</placekt>
+        <placekey>United States</placekey>
+        <placekey>Colorado</placekey>
+        <placekey>Kansas</placekey>
+        <placekey>Oklahoma</placekey>
+        <placekey>Texas</placekey>
+      </place>
+      <place>
+        <placekt>Augmented FIPS 10-4, and FIPS 6-4, version 1.0</placekt>
+        <placekey>US08</placekey>
+        <placekey>US20</placekey>
+        <placekey>US40</placekey>
+        <placekey>US48</placekey>
+      </place>
+      <place>
+        <placekt>National Assessment of Geologic Carbon Dioxide Storage Resources</placekt>
+        <placekey>C505801 = Anadarko and Southern Oklahoma Basins</placekey>
+      </place>
+      <place>
+        <placekt>None – Free Keywords</placekt>
+        <placekey>U.S. Geological Survey World Energy Region 5</placekey>
+        <placekey>Anadarko and Southern Oklahoma Basins</placekey>
+      </place>
+      <stratum>
+				<stratkt>National Assessment of Geologic Carbon Dioxide Storage Resources Storage Assessment Units</stratkt>
+				<stratkey>Lower Paleozoic Composite</stratkey><stratkey>Lower Paleozoic Composite Deep</stratkey><stratkey>Hunton Group and Misener Sandstone</stratkey><stratkey>Hunton Group and Misener Sandstone Deep</stratkey><stratkey>Mississippian Composite</stratkey><stratkey>Mississippian Composite Deep</stratkey><stratkey>Lower Virgilian</stratkey><stratkey>Chase and Council Grove Groups</stratkey></stratum>
+      <temporal>
+				<tempkt>none</tempkt>
+				<tempkey>Paleozoic</tempkey>
+				<tempkey>Carboniferous</tempkey><tempkey>Mississippian</tempkey><tempkey>Virgilian</tempkey><tempkey>Permian</tempkey></temporal>
+    </keywords>
+    <accconst>None.</accconst>
+    <useconst>None. Users of this geospatial database and geologic information derived therefrom should acknowledge the U.S. Geological Survey as the source of the data. Although software enables a user to display images at various scales, map data in this report should not be used at scales greater than 1:24,000.</useconst>
+    <ptcontac>
+      <cntinfo>
+        <cntperp>
+          <cntper>Peter D Warwick</cntper>
+          <cntorg>U.S. Geological Survey, Geology, Energy &amp; Minerals Science Center</cntorg>
+        </cntperp>
+        <cntpos>Supervisory Research Geologist</cntpos>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Mail Stop 954, 12201 Sunrise Valley Dr</address>
+          <city>Reston</city>
+          <state>Virginia</state>
+          <postal>20192</postal>
+          <country>U.S.A.</country>
+        </cntaddr>
+        <cntvoice>703-648-6469</cntvoice>
+        <cntfax>703-648-6383</cntfax>
+        <cntemail>pwarwick@usgs.gov</cntemail>
+      </cntinfo>
+    </ptcontac>
+    <secinfo>
+			<secsys>None</secsys>
+			<secclass>Unclassified</secclass>
+			<sechandl>None</sechandl>
+		</secinfo>
+    <native>Microsoft Windows XP Version 5.1 (Build 2600) Service Pack 3; ESRI ArcCatalog 9.3.1.1850</native>
+  </idinfo>
+  <dataqual>
+    <attracc>
+      <attraccr>The storage assessment unit shapefile is based on geological expertise and is as accurate as possible. The nine-digit number identifies the USGS-specific storage assessment unit. The preceding letter "C" refers to a carbon dioxide storage assessment unit and distinguishes it from USGS National Oil and Gas Assessment Project assessment units that may have similar numbers. The first digit after "C" of the code indicates the world region number (5), the following three digits (058) are the North America province number, the following two digits (C5058xx) are the basin number, and the last two digits (C505801xx) are the storage assessment unit number of that particular basin.</attraccr>
+    </attracc>
+    <logic>The storage assessment unit coverage was reviewed at multiple stages by the geologists and geographic information specialists. The storage assessment unit boundaries were checked for their geographic extent and compared to other storage assessment unit boundaries within their basin. Attribute tables and projections were also checked and are as accurate as possible.</logic>
+    <complete>The storage assessment unit was mapped in part on the data contained in the IHS Energy Group (2011), WHCS database for wells (downloaded Jan 20, 2011, from IHS ENERDEQ database), and the Nehring Associates, Inc., Significant Oil and Gas Field File (2008 update). The Nehring file has production through December 2008. There is a lag time between the data vintage and the publication date.</complete>
+    <posacc>
+      <horizpa>
+        <horizpar>The storage assessment unit boundary represents the gross boundary of the combined geologic elements that comprise the storage assessment unit. The boundaries of the storage assessment units were determined by the Anadarko and Southern Oklahoma Basins Assessment Team, and were drawn on the basis of geologic characteristics and conditions favorable for carbon dioxide storage, such as reservoir characteristics, depth, water quality, seal rocks, and trapping mechanisms, that combine to distinguish SAUs from each other. In many cases the boundary was defined by consulting well data or existing paper copies of digital maps. Transformation of data from the data sources may have introduced errors in horizontal accuracy. The interval geologist was required to defend the geologic boundaries of each storage assessment unit in a formal geologic and storage assessment unit review meeting. The lateral position of the SAU boundary is generally considered to be accurate to plus or minus (+/-) 10 percent of the area defined by the SAU boundary. If the geologist is uncertain about the position of the boundary, a greater variation percentage may be used. The percentage of this uncertainty is recorded on the assessment input form that will be published with the SAU assessment results.</horizpar>
+      </horizpa>
+      <vertacc>
+        <vertaccr>Not Applicable.</vertaccr>
+      </vertacc>
+    </posacc>
+    <lineage>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>IHS Energy Group</origin>
+            <pubdate>20110120</pubdate>
+            <title>IHS Enerdeq U.S. well data</title>
+            <geoform>tabular digital data</geoform>
+            <pubinfo>
+              <pubplace>Englewood, Colorado, U.S.A.</pubplace>
+              <publish>IHS Energy Group</publish>
+            </pubinfo>
+            <onlink>https://ihsmarkit.com/products/oil-gas-tools-enerdeq-browser.html</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>online</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>20110120</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Well data</srccitea>
+        <srccontr>Source of all well records used to determine the depth and extent of specific SAUs.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Nehring Associates, Inc.</origin>
+            <pubdate>2010</pubdate>
+            <title>The significant oil and gas fields of the United States</title>
+            <geoform>tabular digital data</geoform>
+            <pubinfo>
+              <pubplace>Colorado Springs, CO</pubplace>
+              <publish>Nehring Associates, Inc.</publish>
+            </pubinfo>
+            <onlink>http://bmotion.com/nehring</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>CD-ROM</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2010</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Reservoir data</srccitea>
+        <srccontr>Reservoir depths were used to help define the extent of the SAU boundary.</srccontr>
+      </srcinfo>
+      <procstep>
+        <procdesc>Wells that have penetrated formations of interest in the Anadarko and Southern Oklahoma Basins were retrieved from IHS Energy Group (2011) WHCS database for wells (downloaded Jan 20, 2011, from IHS ENERDEQ database), and reservoir depth data were available form Nehring Associates, Inc., Significant Oil and Gas Field File (2008 update). The boundaries of the storage assessment units were determined by the Anadarko and Southern Oklahoma Basins Assessment team and were drawn on the basis of geologic characteristics and conditions favorable for carbon dioxide storage, such as reservoir characteristics, depth, water quality, seal rocks, and trapping mechanisms, that combine to distinguish SAUs from each other.</procdesc>
+        <procdate>2012</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Projection of the SAU boundaries was changed from: Datum: North American Datum 1983 (NAD83) Albers Conical Equal Area Projection XY Units : US FEET Ellipsoid: Clarke 1866 Central Meridian : -96.0000000 Latitude of Origin : 23.0000000 False Northing : 0.0 False Easting : 0.0 Northern Reference Latitude : 45.5000000 Southern Reference Latitude : 29.5000000 to the current geographic system and North American Datum of 1983 using ArcGIS 10.0 project tool.</procdesc>
+        <procdate>2012</procdate>
+      </procstep>
+    </lineage>
+  </dataqual>
+  <spdoinfo>
+    <direct>Vector</direct>
+    <ptvctinf>
+      <sdtsterm>
+        <sdtstype>G-polygon</sdtstype>
+        <ptvctcnt>8</ptvctcnt>
+      </sdtsterm>
+    </ptvctinf>
+  </spdoinfo>
+  <spref>
+    <horizsys>
+      <geograph>
+        <latres>0.000001</latres>
+        <longres>0.000001</longres>
+        <geogunit>Decimal degrees</geogunit>
+      </geograph>
+      <geodetic>
+        <horizdn>North American Datum of 1983</horizdn>
+        <ellips>Geodetic Reference System 80</ellips>
+        <semiaxis>6378137.0</semiaxis>
+        <denflat>298.257222</denflat>
+      </geodetic>
+    </horizsys>
+  </spref>
+  <eainfo>
+    <detailed>
+      <enttyp>
+        <enttypl>SAU_(SAU_CODE)</enttypl>
+        <enttypd>SAU polygon features of the storage assessment unit</enttypd>
+        <enttypds>National Assessment of Geologic Carbon Dioxide Storage Resources project</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>FID</attrlabl>
+        <attrdef>Internal features number</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Sequential unique whole numbers that are automatically generated.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Shape</attrlabl>
+        <attrdef>Feature geometry</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Coordinates defining the features.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+  <attrlabl>SAU_CODE</attrlabl><attrdef>The nine-digit number identifies the USGS-specific assessment unit. The preceding letter "C" refers to a carbon dioxide storage assessment unit and distinguishes it from USGS National Oil and Gas Assessment Project assessment units that may have similar numbers. The first digit after "C" of the code indicates the world region number (5), the following three digits (058) are the North America province number, the following two digits (C5058xx) are the basin number, and the last two digits (C505801xx) are the storage assessment unit number of that particular basin.</attrdef><attrdefs>National Assessment of Geologic Carbon Dioxide Storage Resources; https://pubs.usgs.gov/circ/1386/</attrdefs><attrdomv>
+    <edom>
+      <edomv>C50580101</edomv>
+      <edomvd>Lower Paleozoic Composite</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>C50580102</edomv>
+      <edomvd>Lower Paleozoic Composite Deep</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>C50580103</edomv>
+      <edomvd>Hunton Group and Misener Sandstone</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>C50580104</edomv>
+      <edomvd>Hunton Group and Misener Sandstone Deep</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>C50580105</edomv>
+      <edomvd>Mississippian Composite</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>C50580106</edomv>
+      <edomvd>Mississippian Composite Deep</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>C50580107</edomv>
+      <edomvd>Lower Virgilian</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>C50580108</edomv>
+      <edomvd>Chase and Council Grove Groups</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+  <attrlabl>REGION</attrlabl><attrdef>U.S. Geological Survey World Region Name</attrdef><attrdefs>U.S. Geological Survey World Energy Project; https://www.usgs.gov/centers/central-energy-resources-science-center/science/world-oil-and-gas-resource-assessments; downloadable data</attrdefs><attrdomv>
+    <edom>
+      <edomv>North America</edomv>
+      <edomvd>North America region of the USGS World Energy Project</edomvd>
+      <edomvds>U.S. Geological Survey World Energy Project; https://www.usgs.gov/centers/central-energy-resources-science-center/science/world-oil-and-gas-resource-assessments</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+  <attrlabl>PROVINCE</attrlabl><attrdef>U.S. Geological Survey World Energy Province</attrdef><attrdefs>U.S. Geological Survey World Energy Project; https://www.usgs.gov/centers/central-energy-resources-science-center/science/world-oil-and-gas-resource-assessments; downloadable data</attrdefs><attrdomv>
+    <edom>
+      <edomv>Anadarko and Southern Oklahoma Basins</edomv>
+      <edomvd>Anadarko and Southern Oklahoma Basins province of the USGS World Energy Project</edomvd>
+      <edomvds>U.S. Geological Survey World Energy Project; https://www.usgs.gov/centers/central-energy-resources-science-center/science/world-oil-and-gas-resource-assessments</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+  <attrlabl>BASIN</attrlabl><attrdef>U.S. Geological Survey World Energy Basin</attrdef><attrdefs>U.S. Geological Survey World Energy Project; https://www.usgs.gov/centers/central-energy-resources-science-center/science/world-oil-and-gas-resource-assessments; downloadable data</attrdefs><attrdomv>
+    <edom>
+      <edomv>Anadarko and Southern Oklahoma Basins</edomv>
+      <edomvd>Anadarko and Southern Oklahoma Basins of the USGS World Energy Project</edomvd>
+      <edomvds>U.S. Geological Survey World Energy Project; https://www.usgs.gov/centers/central-energy-resources-science-center/science/world-oil-and-gas-resource-assessments</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+  <attrlabl>SAU_NAME</attrlabl><attrdef>Name of the storage assessment unit based on the storage formation name or interval</attrdef><attrdefs>National Assessment of Geologic Carbon Dioxide Storage Resources; https://pubs.usgs.gov/circ/1386/</attrdefs><attrdomv>
+    <edom>
+      <edomv>Lower Paleozoic Composite</edomv>
+      <edomvd>Lower Paleozoic Composite SAU of the National Assessment of Geologic Carbon Dioxide Storage Resources</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Lower Paleozoic Composite Deep</edomv>
+      <edomvd>Lower Paleozoic Composite Deep SAU of the National Assessment of Geologic Carbon Dioxide Storage Resources</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Hunton Group and Misener Sandstone</edomv>
+      <edomvd>Hunton Group and Misener Sandstone SAU of the National Assessment of Geologic Carbon Dioxide Storage Resources</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Hunton Group and Misener Sandstone Deep</edomv>
+      <edomvd>Hunton Group and Misener Sandstone Deep SAU of the National Assessment of Geologic Carbon Dioxide Storage Resources</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Mississippian Composite</edomv>
+      <edomvd>Mississippian Composite SAU of the National Assessment of Geologic Carbon Dioxide Storage Resources</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Lower Virgilian</edomv>
+      <edomvd>Lower Virgilian SAU of the National Assessment of Geologic Carbon Dioxide Storage Resources</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Chase and Council Grove Groups</edomv>
+      <edomvd>Chase and Council Grove Groups SAU of the National Assessment of Geologic Carbon Dioxide Storage Resources</edomvd>
+      <edomvds>National Assessment of Geologic Carbon Dioxide Storage Resources—Results; https://pubs.usgs.gov/circ/1386/</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+  <attrlabl>SYSTEM</attrlabl><attrdef>Geologic age of the storage assessment unit</attrdef><attrdefs>Geologic literature</attrdefs><attrdomv>
+    <edom>
+      <edomv>Paleozoic</edomv>
+      <edomvd>Geologic system of the storage assessment unit based on geological literature as determined by the U.S. Geological Survey National Assessment of Geologic Carbon Dioxide Storage Resources project</edomvd>
+      <edomvds>U.S. Geological Survey Geologic Names Committee, 2010, Divisions of geologic time-Major chronostratigraphic and geochronological units: U.S. Geological Survey Fact Sheet 2010-3059, 2 p., available only at URL http://pubs.usgs.gov/fs/2010/3059/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Carboniferous</edomv>
+      <edomvd>Geologic system of the storage assessment unit based on geological literature as determined by the U.S. Geological Survey National Assessment of Geologic Carbon Dioxide Storage Resources project</edomvd>
+      <edomvds>U.S. Geological Survey Geologic Names Committee, 2010, Divisions of geologic time-Major chronostratigraphic and geochronological units: U.S. Geological Survey Fact Sheet 2010-3059, 2 p., available only at URL http://pubs.usgs.gov/fs/2010/3059/</edomvds>
+    </edom>
+  </attrdomv>
+  <attrdomv>
+    <edom>
+      <edomv>Permian</edomv>
+      <edomvd>Geologic system of the storage assessment unit based on geological literature as determined by the U.S. Geological Survey National Assessment of Geologic Carbon Dioxide Storage Resources project</edomvd>
+      <edomvds>U.S. Geological Survey Geologic Names Committee, 2010, Divisions of geologic time-Major chronostratigraphic and geochronological units: U.S. Geological Survey Fact Sheet 2010-3059, 2 p., available only at URL http://pubs.usgs.gov/fs/2010/3059/</edomvds>
+    </edom>
+  </attrdomv>
+</attr>
+      <attr>
+        <attrlabl>ACRES</attrlabl>
+        <attrdef>Area in acres of the storage assessment unit</attrdef>
+        <attrdefs>Calculated in ArcGIS</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1</rdommin>
+            <rdommax>25,000,000</rdommax>
+            <attrunit>Acres</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <overview>
+      <eaover>You are currently viewing 1 of 2 secondary metadata files for the Anadarko and Southern Oklahoma Basins data release product. Please review the included primary metadata file for additional information about this data release product.</eaover>
+      <eadetcit>Please review the ‘Identification’ section of this primary metadata record for citation information.</eadetcit>
+    </overview>
+  </eainfo>
+  <distinfo>
+    <distrib>
+      <cntinfo>
+        <cntorgp>
+          <cntorg>U.S. Geological Survey</cntorg>
+          <cntper>GS ScienceBase</cntper>
+        </cntorgp>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Denver Federal Center, Building 810, Mail Stop 302</address>
+          <city>Denver</city>
+          <state>CO</state>
+          <postal>80225</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>1-888-275-8747</cntvoice>
+        <cntemail>sciencebase@usgs.gov</cntemail>
+      </cntinfo>
+    </distrib>
+    <distliab>Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. Any use of trade, product, or firm names is for descriptive purposes only and does not imply endorsement by the U.S. Government. Although this information product, for the most part, is in the public domain, it may also contain copyrighted materials as noted in the text. Permission to reproduce copyrighted items for other than personal use must be secured from the copyright owner.</distliab>
+    <stdorder>
+      <digform><digtinfo>
+					<formname>Shapefile</formname>
+					<formcont>Storage assessment unit geographic features and attribute data</formcont>
+					<filedec>unzip</filedec>
+					<transize>00</transize>
+				</digtinfo>
+				<digtopt><onlinopt><computer><networka><networkr>https://doi.org/10.5066/P14E9HDA</networkr></networka></computer></onlinopt></digtopt></digform>
+      <fees>None</fees>
+    </stdorder>
+  </distinfo>
+  <metainfo>
+    <metd>2024</metd>
+    <metc>
+      <cntinfo>
+        <cntperp>
+          <cntper>Steven M. Cahan</cntper>
+          <cntorg>U.S. Geological Survey, Geology, Energy &amp; Minerals Science Center</cntorg>
+        </cntperp>
+        <cntpos>Cartographer</cntpos>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Mail Stop 954, 12201 Sunrise Valley Dr</address>
+          <city>Reston</city>
+          <state>Virginia</state>
+          <postal>20192</postal>
+          <country>U.S.A.</country>
+        </cntaddr>
+        <cntvoice>703-648-6435</cntvoice>
+        <cntfax>703-648-6383</cntfax>
+        <cntemail>scahan@usgs.gov</cntemail>
+      </cntinfo>
+    </metc>
+    <metstdn>FGDC Content Standards for Digital Geospatial Metadata</metstdn>
+    <metstdv>FGDC-STD-001-1998</metstdv>
+    <mettc>local time</mettc>
+    <metextns>
+			<onlink>&lt;http://www.esri.com/metadata/esriprof/80.html&gt;</onlink>
+			<metprof>ESRI Metadata Profile</metprof>
+		</metextns>
+  </metainfo>
+</metadata>
