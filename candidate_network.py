@@ -442,7 +442,6 @@ def add_required_arcs(arcs, nodes, required):
 def get_candidate_network(sources, sinks, saus, num_sinks_per_source=10,
                           post_prune_sinks_per_source=None, required_arcs=None):
     """Build Delaunay arcs, prune overlaps, then add protected sink connections."""
-    t1 = time.time()
     held_out = [s for s in sources
                 if any(name in s.name for name in delaunay_exclude)]
     tri_sources = [s for s in sources if s not in held_out]
@@ -483,7 +482,6 @@ def get_candidate_network(sources, sinks, saus, num_sinks_per_source=10,
 # connects to its num_sinks_per_source nearest sinks (Euclidean distance), optionally capped at max_dist_km
 def get_single_match_network(sources, sinks, saus, num_sinks_per_source=15,
                              max_dist_km=None):
-    t1 = time.time()
     print("Running single-match (direct source->sink) prelim network.")
 
     sink_rc = np.array([coords_to_rowcol(*s.coords) for s in sinks], dtype=float)

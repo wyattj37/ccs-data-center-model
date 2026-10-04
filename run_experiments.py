@@ -4,7 +4,6 @@ from datetime import datetime
 from pathlib import Path
 import argparse
 import json
-import os
 import pickle
 import matplotlib
 import pandas as pd
@@ -75,7 +74,6 @@ MODEL_SETTINGS = {
     'om_pipe_cost_perc': {10: 0.03, 16: 0.03, 20: 0.03, 30: 0.03},
     'var_pipe_cost_low': 0.5,
     'var_pipe_cost_high': 0.5,
-    'arc_cost_mult': {},
     'well_area_km2': 100,
     'rho': 0.375,
     'rho_by_sau': None,

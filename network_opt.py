@@ -34,7 +34,7 @@ C_tax_u = {
 }
 
 # Retrofit premium for new capture installations after this period.
-retrofit = 1.18
+retrofit = 1.00
 retrofit_after_period = 1
 
 # discount rate
@@ -62,7 +62,7 @@ cutset_cuts = False
 cutset_top_n = 20
 
 # the emissions goal is cumulative over the whole lifetime of the project
-lifetime_req = True
+lifetime_req = False
 
 # ARC PARAMS
 # cost of 1 km for size (key)" pipeline
@@ -93,10 +93,6 @@ Q_c_max = {
     20 : 6.795 * 10**6,
     30 : 19.477 * 10**6
 }
-
-# Optional pipeline CAPEX/O&M multipliers by unordered endpoint-name pair.
-# Example: {frozenset({'source_name', 'sink_name'}): 0.8}.
-arc_cost_mult = {}
 
 # INJECTION PARAMS
 
@@ -263,12 +259,10 @@ def define_model(model, sources, saus, sinks, junctions, arcs):
         else:
             var_pipe_cost = var_pipe_cost_high
         node1, node2 = arc.nodes
-        # Unspecified arcs retain their baseline cost.
-        arc_mult = arc_cost_mult.get(frozenset((node1.name, node2.name)), 1.0)
         for t in model.T:
             for c in model.C:
                 adj_length = arc.get_adj_length_meters()
-                B_p[(node1.name, node2.name), c, t] = cost_per_km[c] * adj_length / 1000 / COST_SCALE * arc_mult
+                B_p[(node1.name, node2.name), c, t] = cost_per_km[c] * adj_length / 1000 / COST_SCALE
                 F_p[(node1.name, node2.name), c, t] = B_p[(node1.name, node2.name), c, t] * om_pipe_cost_perc[c] # $MM / yr (B_p already scaled)
             V_p[(node1.name, node2.name), t] = var_pipe_cost # $/tonne
 
