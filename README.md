@@ -12,6 +12,14 @@ Requires Python 3.10+ and a Gurobi license. Dependencies are listed in
 python run_experiments.py
 ```
 
+Also, you will need the cost surface array. If you have compressed cost array `cost_arr_ds5_q8.npy.zst` located in the `/Files` folder, simply run
+
+```bash
+python restore_cost_arr_ds5.py
+```
+
+which will unzip the compressed cost array where it needs to be. The resulting `cost_arr_ds5.npy` is fairly big (250 MB), which is why the compressed version lives in the repo.
+
 Before you do that, it's a good idea to make sure the environment and such is functional by running
 
 ```bash
