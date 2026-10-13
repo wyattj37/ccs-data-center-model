@@ -567,30 +567,4 @@ def define_model(model, sources, saus, sinks, junctions, arcs):
                 return sum(model.a[i, t] for i in model.S) >= cap_requirement
             model.global_capture = pe.Constraint(model.T, rule=global_capture_rule)
 
-    # These bounds require a capture floor in every period; they are not valid
-    # for lifetime targets that permit capture to be deferred.
-    if cutset_cuts and not lifetime_req and (min_cap_perc > 0 or min_cap_mtpa > 0):
-        q_max = max(Q_c_max_scaled.values())
-        R_all = sum(R_src.values())
-        top = [s.name for s in sorted(sources, key=lambda s: s.co2, reverse=True)[:cutset_top_n]]
-        # all pairs/triples of the top sources, plus the nested chain
-        # {largest}, {two largest}, ... which the pairs/triples don't reach
-        cut_sets = {frozenset(c) for m in (2, 3) for c in itertools.combinations(top, m)}
-        cut_sets |= {frozenset(top[:m]) for m in range(2, len(top) + 1)}
-
-        cut_arcs, cut_rhs = {}, {}
-        for S_cut in cut_sets:
-            shortfall = cap_requirement - (R_all - sum(R_src[i] for i in S_cut))
-            rhs = math.ceil(shortfall / q_max - 1e-9)
-            if rhs < 2:     # rhs <= 1 is already implied by flow_forces_pipeline
-                continue
-            boundary = [k for k in K if (k[0] in S_cut) != (k[1] in S_cut)]
-            n = len(cut_arcs)
-            cut_arcs[n], cut_rhs[n] = boundary, rhs
-
-        model.CUT = pe.Set(initialize=sorted(cut_arcs))
-        def cutset_rule(model, n, t):
-            return sum(model.y[c, k, t] for k in cut_arcs[n] for c in model.C) >= cut_rhs[n]
-        model.cutset = pe.Constraint(model.CUT, model.T, rule=cutset_rule)
-
     return model
