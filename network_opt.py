@@ -1,5 +1,3 @@
-import itertools
-import math
 import pyomo.environ as pe
 from config import GIS_DATA
 
