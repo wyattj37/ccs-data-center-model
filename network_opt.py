@@ -470,13 +470,6 @@ def define_model(model, sources, saus, sinks, junctions, arcs):
         return model.a[i, t] <= model.R_src[i] * model.s[i, t]
     model.rate_cap = pe.Constraint(model.S, model.T, rule=rate_cap)
 
-    # special constraint for 45Q where a site has to capture at least
-    # 75% of its emissions
-    if tax_credit_on:
-        def tax_cred_75(model, i, t):
-                return model.s[i, t] * model.R_gross[i] * 0.75 <=  model.a[i, t]
-        model.tax_cred_75 = pe.Constraint(model.S, model.T, rule=tax_cred_75)
-
     # number of wells at a storage sink is upper bounded by
     # 1) is it open (r), 2) region area
     def well_limit(model, j, t):

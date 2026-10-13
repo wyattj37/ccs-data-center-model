@@ -171,13 +171,22 @@ def apply_settings():
     sinks_sources._exclusion_cache.clear()
 
 
-def apply_run(value, method, network):
+def apply_run(value, method, network, previous=None):
     opt.direct_mode = method == 'single_match'
     opt.dedicated_sinks = bool(MODEL_SETTINGS['dedicated_sinks']) and opt.direct_mode
     if SWEEP == '45q':
         opt.tax_credit_on = True
         opt.C_tax_g = {t: value for t in opt.years_per_time}
         opt.C_tax_u = dict(opt.C_tax_g)
+        opt.min_cap_mtpa = MODEL_SETTINGS['min_cap_mtpa']
+        # apply the lower bound from the previous step
+        if opt.num_time_periods == 1 and previous is not None:
+            p1, X1, Z1, mip = previous
+            if value > p1:
+                _, af = opt.compute_discount_factors(opt.years_per_time, opt.delta)
+                # Convert the NPV gap to Mt/year; relative MIP gaps use |Z1|.
+                opt.min_cap_mtpa = max(opt.min_cap_mtpa,
+                    X1 - mip * abs(Z1) / (af[1] * (value - p1)))
     else:
         opt.min_cap_mtpa = opt.min_cap_perc = 0
         if CAPTURE_UNITS == 'gross_fraction':
@@ -195,13 +204,18 @@ def run_sweep(values, root):
     rows, solutions, union = [], {}, set()
 
     def solve_stage(method, network, starts=None):
+        previous = None
         for index, value in enumerate(values, 1):
-            apply_run(value, method, network)
+            apply_run(value, method, network, previous)
             run_id = f'{SWEEP}_{index:03d}_{value:g}'
             start = (starts or {}).get(value)
             out = root / method / run_id
             print(f'\n[{method} {index}/{len(values)}] {SWEEP}={value:g}')
             summary = model.solve_and_export(network, out, make_images=MAKE_IMAGES, mip_start=start)
+            previous = None
+            if SWEEP == '45q' and opt.num_time_periods == 1 and summary['mip_gap'] is not None:
+                previous = (value, summary['captured_tons_yr'] / opt.CO2_SCALE,
+                            summary['objective_MM'], summary['mip_gap'])
             summary.update(network_method=method, run_id=run_id, sweep=SWEEP,
                            sweep_value=value, capture_units=CAPTURE_UNITS if SWEEP == 'capture' else None,
                            tax_credit_on=opt.tax_credit_on, credit_usd_per_t=json.dumps(opt.C_tax_g),
