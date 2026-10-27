@@ -22,7 +22,11 @@ gas_engines = False
 gas_engines_in_network = False
 
 # turn this on or off to adjust capture CAPEX for retrofit
-retrofit_capex = False
+retrofit_capex = True
+
+# amount of RDF for each type
+retrofit_NGCC = 1.00
+retrofit_OGCT = 1.00
 
 # efficiency of capture
 eff = 0.95
@@ -192,14 +196,15 @@ def get_power_cost(gross_co2, plant_type):
     # whatever other extra construction / manifold costs
     if plant_type == 'combined cycle':
         var_elec = 0.37 * price_of_electricity
+        if retrofit_capex:
+            TOC *= retrofit_NGCC
     else:
         var_elec = 0.16 * price_of_electricity
         TOC *= 1.15
+        if retrofit_capex:
+            TOC *= retrofit_OGCT
 
     variable_cost = var_materials + var_elec
-
-    if retrofit_capex:
-        TOC *= 1.09
 
     return (TOC, OM, variable_cost)
 
@@ -225,8 +230,10 @@ def read_datacenter_data(mw_threshold=0, bbox=None):
 
     df = pd.read_csv(DATA_DIR / "GEM_data_august_final.csv")
     # Fixed coords override the originals where populated (manual QA corrections)
-    df['Latitude'] = df['Latitude Fixed'].combine_first(df['Latitude'])
-    df['Longitude'] = df['Longitude Fixed'].combine_first(df['Longitude'])
+    for coordinate in ('Latitude', 'Longitude'):
+        fixed = f'{coordinate} Fixed'
+        if fixed in df.columns:
+            df[coordinate] = df[fixed].combine_first(df[coordinate])
 
     # Keep data center units only (GEM csv is already US-only, no Country/Area column)
     col = "Captive industry type"

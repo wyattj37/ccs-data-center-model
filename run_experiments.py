@@ -3,6 +3,7 @@ from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 import argparse
+import gzip
 import json
 import pickle
 import matplotlib
@@ -20,18 +21,20 @@ import sinks_sources
 NETWORK_METHOD = 'sequential'  # 'single_match', 'delaunay', or 'sequential'
 # Set a .pkl path to save a newly built network.
 SAVE_NETWORK = None
-# Set a saved .pkl path to reuse a network.
-PRECOMPUTED_NETWORK = None
-SWEEP = 'capture'               # 'capture' or '45q'
+# Set a saved .pkl or .pkl.gz path to reuse a network.
+PRECOMPUTED_NETWORK = 'resume_network.pkl.gz'
+# Recalculate capture costs from SOURCE_SETTINGS using saved emissions and plant types.
+OVERRIDE_PRECOMPUTED_SOURCE_COSTS = True
+SWEEP = '45q'               # 'capture' or '45q'
 CAPTURE_UNITS = 'mtpa'          # 'mtpa', 'gross_fraction', 'capturable_fraction'
-VALUES = list(range(0, 210, 5))
+VALUES = [75,80,85,90,95,100,105,110,115]
 # For a 45Q sweep, use e.g. SWEEP='45q'; VALUES = [70, 75, ..., 110, 115] for example
 # The swept credit applies to every period; fixed per-period credits below
 # remain available for capture sweeps when tax_credit_on=True.
 WARM_START = True               # Sequential: reuse each first-stage incumbent
 MAKE_IMAGES = True             # Candidate networks and one solution map per period
-OUTPUT_ROOT = 'outputs'         # Relative to this file; absolute paths also work
-RUN_NAME = 'test_run'         # None creates a timestamped directory
+OUTPUT_ROOT = 'retrofit_rerun'         # Relative to this file; absolute paths also work
+RUN_NAME = 'base_retro'         # None creates a timestamped directory
 
 # Capture costs, power assumptions, storage costs, and gas-engine scenarios.
 SOURCE_SETTINGS = {
@@ -39,7 +42,9 @@ SOURCE_SETTINGS = {
     'max_flowrate_per_train': 2.7,
     'gas_engines': False,
     'gas_engines_in_network': False,
-    'retrofit_capex': False,
+    'retrofit_capex': True,  # Apply the technology-specific RDF to capture CAPEX
+    'retrofit_NGCC': 1.09,
+    'retrofit_OGCT': 1.18,
     'eff': 0.95,
     'capacity_factor': 0.95,
     'storage_fraction': 1,
@@ -58,8 +63,6 @@ MODEL_SETTINGS = {
     'years_per_time': {1: 30},
     'C_tax_g': {1: 85},
     'C_tax_u': {1: 85},
-    'retrofit': 1,
-    'retrofit_after_period': 1,  # Premium only for new capture built after period 1
     'delta': 0.06,
     'tax_credit_on': False,
     'min_cap_perc': 0,
@@ -151,11 +154,9 @@ def validate_settings():
             raise ValueError(f'{key} must contain an entry for each period.')
     if any(type(n) is not int or n <= 0 for n in MODEL_SETTINGS['years_per_time'].values()):
         raise ValueError('years_per_time must contain positive integer year counts.')
-    if (type(MODEL_SETTINGS['retrofit_after_period']) is not int or
-            not 0 <= MODEL_SETTINGS['retrofit_after_period'] <= num_periods):
-        raise ValueError('retrofit_after_period must be an integer from 0 to num_time_periods.')
-    if MODEL_SETTINGS['retrofit'] <= 0:
-        raise ValueError('retrofit must be positive.')
+    for key in ('retrofit_NGCC', 'retrofit_OGCT'):
+        if not 0 < SOURCE_SETTINGS[key] < float('inf'):
+            raise ValueError(f'{key} must be positive and finite.')
     if SOURCE_SETTINGS['genset_to_sc'] and SOURCE_SETTINGS['genset_to_cc']:
         raise ValueError('Choose only one gas-engine reclassification.')
 
@@ -199,6 +200,30 @@ def apply_run(value, method, network, previous=None):
         **(SINGLE_MATCH_SOLVER_OPTIONS if method == 'single_match' else {})}
 
 
+def load_precomputed_network(path, *, override_source_costs=False):
+    """Load saved geometry and optionally refresh capture costs in memory."""
+    path = Path(path)
+    if not path.is_absolute():
+        path = Path(__file__).resolve().parent / path
+    opener = gzip.open if path.suffix == '.gz' else open
+    with opener(path, 'rb') as stream:
+        network = pickle.load(stream)
+    if override_source_costs:
+        sources = network[0]
+        costs = []
+        for source in sources:
+            if (getattr(source, 'co2_gross', None) is None or
+                    source.co2_gross <= 0 or not getattr(source, 'plant_type', None)):
+                raise ValueError(f'Cannot refresh costs for {source.name}: '
+                                 'saved gross emissions and plant type are required.')
+            costs.append(sinks_sources.get_power_cost(source.co2_gross, source.plant_type))
+        for source, refreshed in zip(sources, costs):
+            source.costs = refreshed
+            source.investment, source.om, source.variable = refreshed
+        print(f'Refreshed capture costs for {len(sources)} saved sources from SOURCE_SETTINGS.')
+    return network
+
+
 def run_sweep(values, root):
     apply_settings()
     rows, solutions, union = [], {}, set()
@@ -219,9 +244,13 @@ def run_sweep(values, root):
             summary.update(network_method=method, run_id=run_id, sweep=SWEEP,
                            sweep_value=value, capture_units=CAPTURE_UNITS if SWEEP == 'capture' else None,
                            tax_credit_on=opt.tax_credit_on, credit_usd_per_t=json.dumps(opt.C_tax_g),
-                           lifetime_req=opt.lifetime_req, retrofit=opt.retrofit,
-                           retrofit_after_period=opt.retrofit_after_period,
+                           lifetime_req=opt.lifetime_req,
+                           retrofit_capex=sinks_sources.retrofit_capex,
+                           retrofit_NGCC=sinks_sources.retrofit_NGCC,
+                           retrofit_OGCT=sinks_sources.retrofit_OGCT,
                            precomputed_network=str(PRECOMPUTED_NETWORK) if PRECOMPUTED_NETWORK is not None else None,
+                           precomputed_source_costs_overridden=(PRECOMPUTED_NETWORK is not None
+                                                               and OVERRIDE_PRECOMPUTED_SOURCE_COSTS),
                            num_periods=opt.num_time_periods, horizon_years=sum(opt.years_per_time.values()))
             rows.append(summary)
             pd.DataFrame(rows).to_csv(root / 'sweep_summary.csv', index=False)
@@ -238,8 +267,8 @@ def run_sweep(values, root):
     if PRECOMPUTED_NETWORK is not None:
         # The saved object contains candidates and physical/cost data, not a
         # time-indexed model or solution. Build fresh decisions for each target.
-        with open(PRECOMPUTED_NETWORK, 'rb') as stream:
-            network = pickle.load(stream)
+        network = load_precomputed_network(PRECOMPUTED_NETWORK,
+            override_source_costs=OVERRIDE_PRECOMPUTED_SOURCE_COSTS)
         solve_stage('precomputed', network)
     elif NETWORK_METHOD == 'single_match':
         network = model.build_network('single_match', save_network=SAVE_NETWORK,
@@ -279,11 +308,15 @@ def main(argv=None):
     if PRECOMPUTED_NETWORK is not None:
         print('Precomputed network:', PRECOMPUTED_NETWORK)
         print('Skipping network construction and first-stage solves; no saved solution warm starts.')
+        print('Source costs:', 'recomputed from SOURCE_SETTINGS' if OVERRIDE_PRECOMPUTED_SOURCE_COSTS
+              else 'retained from saved network')
     print('Values:', values)
     print('Capture units:', CAPTURE_UNITS if SWEEP == 'capture' else '$/tonne credit')
     print('Years per period:', MODEL_SETTINGS['years_per_time'])
     print('Capture requirement:', 'lifetime (year-weighted)' if MODEL_SETTINGS['lifetime_req'] else 'every period')
-    print(f"Retrofit CAPEX multiplier: {MODEL_SETTINGS['retrofit']:g} after period {MODEL_SETTINGS['retrofit_after_period']}")
+    print(f"Retrofit CAPEX: {'on' if SOURCE_SETTINGS['retrofit_capex'] else 'off'}; "
+          f"NGCC RDF={SOURCE_SETTINGS['retrofit_NGCC']:g}, "
+          f"OGCT RDF={SOURCE_SETTINGS['retrofit_OGCT']:g}")
     if args.dry_run:
         return
     base = Path(__file__).resolve().parent

@@ -56,10 +56,18 @@ The remaining options are grouped by the following dicts:
 
 Time dictionaries use keys from 1 to `num_time_periods`. Pipeline dictionaries keys of the diameter classes. Both `rho` and `rho_by_sau` are in Mt/year/well.
 
-In `MODEL_SETTINGS`, `retrofit` scales capture investment for new installations
-after `retrofit_after_period`. Setting `retrofit_after_period=1` affects periods
-2 and 3; setting it to `0` affects all periods. Operating costs, pipelines,
-and storage retain their normal cost treatment.
+In `SOURCE_SETTINGS`, `retrofit_capex` enables capture CAPEX multipliers:
+`retrofit_NGCC` for combined-cycle plants and `retrofit_OGCT` for simple-cycle
+plants. These RDFs apply when source costs are built, for installations in any
+period. Operating costs, pipelines, and storage retain their normal cost treatment.
+For precomputed networks, set `OVERRIDE_PRECOMPUTED_SOURCE_COSTS=True` to
+recalculate capture CAPEX, fixed O&M, and variable costs from `SOURCE_SETTINGS`,
+including the RDFs. This uses each saved source's gross emissions and plant type
+and updates costs in memory; the saved file is unchanged. Source membership,
+emissions, capture capacity, sink costs, and network geometry remain as saved.
+Changes to physical assumptions such as capacity factor, capture efficiency,
+or gas-engine classification require rebuilding the network. Set the override
+to `False` to retain saved capture costs.
 
 There are many other settings, but hopefully things are described Well Enough in the various files that their usage and relevance is not a mystery upon some investigation.
 
@@ -67,7 +75,7 @@ There are many other settings, but hopefully things are described Well Enough in
 
 Set `SAVE_NETWORK` to a `.pkl` filepath to save the built network after
 construction. In sequential mode, this saves the final network. The
-directory must already exist. Set `PRECOMPUTED_NETWORK` to that `.pkl` path
+directory must already exist. Set `PRECOMPUTED_NETWORK` to a `.pkl` or `.pkl.gz` path
 to load the network once and solve each configured target directly, skipping
 network construction phase. The saved network contains sources, sinks, SAUs, junctions, candidate arcs, routes, and embedded source/sink costs. It contains no period-indexed optimization
 model, so it can be used with different model periods.

@@ -31,10 +31,6 @@ C_tax_u = {
     3 : 85
 }
 
-# Retrofit premium for new capture installations after this period.
-retrofit = 1.00
-retrofit_after_period = 1
-
 # discount rate
 delta = 0.06
 
@@ -207,8 +203,6 @@ def define_model(model, sources, saus, sinks, junctions, arcs):
     for node in sources:
         for t in model.T:
             investment, om, variable = node.costs
-            if t > retrofit_after_period:
-                investment *= retrofit
             B_s[node.name, t] = investment / COST_SCALE
             F_s[node.name, t] = om / COST_SCALE
             V_s[node.name, t] = variable                  # $/tonne == $MM/Mt (unchanged)
